@@ -1,7 +1,7 @@
 async function sendMessage() {
     const input = document.getElementById("userInput").value;
 
-    const response = await fetch("https://mental-wellness-assistant.onrender.com/", {
+    const response = await fetch("https://mental-wellness-assistant.onrender.com/chat", {
         method: "POST",
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify({message: input})
