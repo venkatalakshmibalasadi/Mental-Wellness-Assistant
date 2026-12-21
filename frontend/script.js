@@ -1,4 +1,4 @@
-const API_URL = "https://mental-wellness-assistant.onrender.com/chat";
+const API_URL = "https://mental-wellness-assistant-1.onrender.com/chat";
 
 const inputField = document.getElementById("userInput");
 const chatbox = document.getElementById("chatbox");
