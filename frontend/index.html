@@ -1,18 +1,328 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Mental Wellness Assistant</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindCare AI | Mental Wellness Assistant</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<h1>🧠 Mental Wellness Assistant</h1>
+<div class="app-container">
 
-<div id="chatbox"></div>
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">💜</div>
+            <div>
+                <h2>MindCare AI</h2>
+                <span>Your wellness space</span>
+            </div>
+        </div>
 
-<input type="text" id="userInput" placeholder="How are you feeling today?">
-<button onclick="sendMessage()">Send</button>
+        <p class="nav-label">MENU</p>
 
-<script src="script.js"></script>
+        <nav>
+    <a href="#" class="nav-link active" data-page="home-page">⌂ <span>Home</span></a>
+    <a href="#chat-section" class="nav-link" data-action="chat">♡ <span>AI Chat</span></a>
+    <a href="#" class="nav-link" data-page="history-page">◷ <span>Mood Tracker</span></a>
+    <a href="#" class="nav-link" data-page="settings-page">⚙ <span>Settings</span></a>
+</nav>
+
+        <div class="sidebar-bottom">
+            <div class="support-card">
+                <div class="support-icon">🌷</div>
+                <h3>You matter.</h3>
+                <p>Take a breath. You're doing better than you think.</p>
+            </div>
+            <p class="sidebar-footer">MindCare AI © 2026</p>
+        </div>
+    </aside>
+
+    
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <p class="topbar-subtitle">YOUR PERSONAL WELLNESS SPACE</p>
+            <h2>Welcome back 💜</h2>
+        </div>
+        <div class="profile">
+            <div class="profile-avatar">M</div>
+            <span>My Space</span>
+        </div>
+    </header>
+
+    <!-- HOME PAGE -->
+    <div id="home-page" class="page-section">
+
+        <section id="home-section" class="welcome-section">
+            <div class="welcome-content">
+                <span class="eyebrow">A LITTLE CARE GOES A LONG WAY</span>
+                <h1>Your mental wellness<br>matters every day.</h1>
+                <p>A safe space to express your feelings, understand your mood, and find a little peace.</p>
+                <a href="#chat-section" class="primary-link">Start a conversation →</a>
+            </div>
+            <div class="welcome-art">🌸</div>
+        </section>
+
+        <section class="quick-stats">
+            <div class="stat-card">
+                <div class="stat-icon purple">♡</div>
+                <div><p>Total Chats</p><h3 id="totalChats">0</h3></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon pink">☀</div>
+                <div><p>Happy Moods</p><h3 id="happyCount">0</h3></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon blue">☁</div>
+                <div><p>Sad Moods</p><h3 id="sadCount">0</h3></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orange">♡</div>
+                <div><p>Stress / Anxiety</p><h3 id="stressedCount">0</h3></div>
+            </div>
+        </section>
+        <!-- ADVANCED MOOD ANALYTICS -->
+<section class="mood-analytics">
+
+    <div class="analytics-card">
+        <h3>📊 Mood Distribution</h3>
+        <div id="moodDistribution">
+            <p>No mood data available yet.</p>
+        </div>
+    </div>
+
+    <div class="analytics-card">
+        <h3>📅 Weekly Mood Trends</h3>
+        <div id="weeklyMoodTrends">
+            <p>Your weekly trends will appear here.</p>
+        </div>
+    </div>
+
+    <div class="analytics-card">
+        <h3>💜 Your Mood Insights</h3>
+        <p>Most Frequent Mood: <strong id="mostFrequentMood">--</strong></p>
+        <p>Total Conversations: <strong id="analyticsTotalChats">0</strong></p>
+        <p id="personalizedInsight">
+            Your personalized insights will appear here.
+        </p>
+    </div>
+
+</section>
+
+        <!-- AI CHAT REMAINS ON HOME PAGE -->
+        <section id="chat-section" class="content-card chat-section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">YOUR PRIVATE SPACE</span>
+                    <h2>Chat with your AI companion</h2>
+                    <p>Share what's on your mind. I'm here to listen.</p>
+                </div>
+                <span class="online-status"><span></span> Online</span>
+            </div>
+
+            <div id="chatbox" aria-live="polite">
+                <div class="message bot-message">
+                    <strong>MindCare AI 💜</strong>
+                    <p>Hello! I'm glad you're here. How are you feeling today?</p>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <input type="text" id="userInput"
+                    placeholder="Share what's on your mind..."
+                    maxlength="2000" autocomplete="off">
+                <button id="sendButton" type="button">Send <span>➤</span></button>
+            </div>
+            <p class="chat-note">Your feelings matter. Take your time. 💜</p>
+        </section>
+
+    </div>
+
+    <!-- MOOD TRACKER / CHAT HISTORY PAGE -->
+    <div id="history-page" class="page-section" style="display:none;">
+
+        <section id="mood-section" class="content-card mood-section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">UNDERSTAND YOURSELF</span>
+                    <h2>Your Chat History</h2>
+                    <p>Review your emotional journey.</p>
+                </div>
+            </div>
+
+            <div class="mood-summary">
+                <div class="mood-summary-icon">🌱</div>
+                <div>
+                    <h3>Your emotional journey</h3>
+                    <p>Every feeling is valid. Keep checking in with yourself.</p>
+                </div>
+            </div>
+
+            
+            <h3 class="history-title">Previous Conversations</h3>
+<button id="clearAllHistory" type="button" class="clear-history-btn">
+    Clear All History
+</button>
+<div id="chatHistoryList" class="mood-history">
+    <p class="empty-history">
+        Your conversations will appear here.
+    </p>
+</div>
+
+
+<h3 class="history-title">Mood History</h3>
+
+<button id="clearMoodHistory" type="button" class="clear-history-btn">
+    Clear Mood History
+</button>
+
+<div id="moodHistory" class="mood-history">
+    <p class="empty-history">
+        Your mood history will appear here.
+    </p>
+</div>
+
+        </section>
+
+    </div>
+
+    <!-- SETTINGS PAGE -->
+    
+<!-- SETTINGS PAGE -->
+<div id="settings-page" class="page-section" style="display:none;">
+
+    <section class="content-card settings-section">
+        <span class="eyebrow">PERSONAL SPACE</span>
+        <h2>Settings</h2>
+        <p>Customize your MindCare AI experience.</p>
+
+        <!-- AI CHAT PREFERENCES -->
+        <div class="settings-info">
+            <span>🤖</span>
+            <div>
+                
+<h3>AI Chat Preferences</h3>
+<p>Customize how MindCare AI communicates with you.</p>
+
+<label>Response Personality</label>
+<select id="responseStyle">
+    <option value="friendly">Friendly & Supportive</option>
+    <option value="calm">Calm & Caring</option>
+    <option value="professional">Professional</option>
+    <option value="motivational">Motivational</option>
+</select>
+
+<label>Response Length</label>
+<select id="responseLength">
+    <option value="short">Short</option>
+    <option value="balanced" selected>Balanced</option>
+    <option value="detailed">Detailed</option>
+</select>
+
+            </div>
+        </div>
+
+        <!-- NOTIFICATIONS -->
+        <div class="settings-info">
+            <span>🔔</span>
+            <div>
+                <h3>Notifications</h3>
+                <label>
+                    <input type="checkbox" id="moodReminder">
+                    Daily Mood Reminder
+                </label>
+                <label>
+                    <input type="checkbox" id="affirmationReminder">
+                    Daily Affirmation Reminder
+                </label>
+                
+            </div>
+        </div>
+
+        <!-- APPEARANCE -->
+        <div class="settings-info">
+            <span>🎨</span>
+            <div>
+                <h3>Appearance</h3>
+                <label>Theme</label>
+                <select id="themePreference">
+                    <option value="dark">Dark Mode</option>
+                    <option value="light">Light Mode</option>
+                </select>
+
+                <label>Font Size</label>
+                <select id="fontSize">
+                    <option value="small">Small</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="large">Large</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- PRIVACY & SECURITY -->
+        <div class="settings-info">
+            <span>🔐</span>
+            <div>
+                <h3>Privacy &amp; Security</h3>
+                <p>Your mood and chat history are stored in this browser.</p>
+                <button type="button" id="privacyClearChat">
+                    Clear Chat History
+                </button>
+                <button type="button" id="privacyClearMood">
+                    Clear Mood History
+                </button>
+            </div>
+        </div>
+
+        
+<!-- ABOUT & SUPPORT -->
+<div class="settings-info">
+    <span>💜</span>
+    <div>
+        <h3>About MindCare AI</h3>
+        <p>Your personal AI-powered mental wellness companion.</p>
+        <p>Track your moods, express your feelings, and receive supportive suggestions.</p>
+        <p><strong>Version:</strong> 1.0.0</p>
+
+        <h3>Help & Support</h3>
+        <p>Need help? Contact our support team.</p>
+        <a href="mailto:support@mindcareai.example">
+            Contact Support
+        </a>
+        <h3>Developer</h3>
+        <p><strong>Developed by:</strong> Balasadi Venkata Lakshmi</p>
+        <p>B.Tech Computer Science & Engineering</p>
+        <h3>Emergency Support</h3>
+        <p>If you are in immediate danger, contact local emergency services.</p>
+        <p><strong>India Emergency Number: 112</strong></p>
+
+        <p class="settings-note">
+            MindCare AI provides emotional support, not professional medical diagnosis or treatment.
+        </p>
+    </div>
+</div>
+
+
+        <button type="button" id="saveSettings">
+            Save Settings
+        </button>
+
+        <p id="settingsMessage"></p>
+    </section>
+
+</div>
+
+
+    <footer class="page-footer">
+        Made with 💜 for your mental wellness.
+    </footer>
+
+</main>
+
+</div>
+
+<script src="./script.js?v=2"></script>
 </body>
 </html>
