@@ -2,7 +2,7 @@ import os
 import json
 import urllib.request
 import urllib.error
-
+import time
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 
@@ -21,6 +21,7 @@ GEMINI_API_URL = (
     "https://generativelanguage.googleapis.com/v1beta/"
     "models/gemini-3.5-flash-lite:generateContent"
 )
+
 
 
 
@@ -72,7 +73,6 @@ Respond directly to the latest user message.
 
     if conversation_history:
         for item in conversation_history[-10:]:
-
             role = item.get("role")
 
             if role == "assistant":
@@ -113,22 +113,50 @@ Respond directly to the latest user message.
         method="POST"
     )
 
-    try:
-        with urllib.request.urlopen(req, timeout=60) as response:
-            result = json.loads(response.read().decode("utf-8"))
+    retryable_errors = [429, 500, 502, 503, 504]
 
-        answer = result["candidates"][0]["content"]["parts"][0]["text"]
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as response:
+                result = json.loads(response.read().decode("utf-8"))
 
-        return answer.strip()
+            answer = result["candidates"][0]["content"]["parts"][0]["text"]
 
-    except urllib.error.HTTPError as error:
-        error_details = error.read().decode("utf-8", errors="replace")
-        app.logger.error("Gemini API error %s: %s", error.code, error_details)
-        raise
+            return answer.strip()
 
-    except (KeyError, IndexError, TypeError) as error:
-        app.logger.exception("Invalid Gemini response")
-        raise RuntimeError("Gemini returned an unexpected response.") from error
+        except urllib.error.HTTPError as error:
+            error_details = error.read().decode(
+                "utf-8", errors="replace"
+            )
+
+            app.logger.error(
+                "Gemini API error %s: %s",
+                error.code,
+                error_details
+            )
+
+            if error.code not in retryable_errors or attempt == 2:
+                raise
+
+            wait_time = 2 ** (attempt + 1)
+
+            app.logger.warning(
+                "Gemini temporarily unavailable. "
+                "Retrying in %s seconds (attempt %s/3).",
+                wait_time,
+                attempt + 1
+            )
+
+            time.sleep(wait_time)
+
+        except (KeyError, IndexError, TypeError) as error:
+            app.logger.exception("Invalid Gemini response")
+            raise RuntimeError(
+                "Gemini returned an unexpected response."
+            ) from error
+
+    raise RuntimeError("Gemini is temporarily unavailable.")
+
 
 
 @app.route("/", methods=["GET"])
@@ -178,7 +206,7 @@ def chat():
         suggestions = get_suggestions(mood)
         affirmation = get_affirmation(mood)
 
-        # Generate a genuine AI response using Ollama
+        # Generate a genuine AI response using Gemini
         try:
             supportive_message = generate_ai_response(
     user_input,
@@ -192,7 +220,7 @@ def chat():
         except Exception:
             app.logger.exception("Gemini AI generation failed")
 
-            # Keep the existing chatbot working if Ollama is unavailable
+            # Keep the existing chatbot working if Gemini is unavailable
             supportive_message = get_supportive_message(mood)
             ai_powered = False
 
